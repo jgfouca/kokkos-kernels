@@ -12,6 +12,12 @@ Defined in header: :code:`KokkosBatched_Householder_Decl.hpp`
     };
 
     template <typename ArgSide>
+    struct TeamHouseholder {
+      template <typename MemberType, typename aViewType, typename tauViewType>
+      KOKKOS_INLINE_FUNCTION static int invoke(const MemberType &member, const aViewType &a, const tauViewType &tau);
+    };
+
+    template <typename ArgSide>
     struct TeamVectorHouseholder {
       template <typename MemberType, typename aViewType, typename tauViewType>
       KOKKOS_INLINE_FUNCTION static int invoke(const MemberType &member, const aViewType &a, const tauViewType &tau);
@@ -23,7 +29,8 @@ Computes the Householder reflector associated with vector :math:`a` and stores t
    that the scaling factor :math:`tau` is computed as the inverse of the corresponding LAPACK scaling factor.
 
 1. Compute the Householder reflector in serial at the inner most parallel level.
-2. Compute the Householder reflector using parallelism exposed with the `member` handle.
+2. Compute the Householder reflector using the team-level parallelism (``TeamThreadRange``) exposed with the `member` handle.
+3. Compute the Householder reflector using the team- and vector-level parallelism exposed with the `member` handle.
 
 Parameters
 ==========

@@ -26,11 +26,8 @@ struct SerialQR {
 template <typename MemberType, typename ArgAlgo>
 struct TeamQR {
   template <typename AViewType, typename tViewType, typename wViewType>
-  KOKKOS_INLINE_FUNCTION static int invoke(const MemberType & /*member*/, const AViewType & /*A*/,
-                                           const tViewType & /*t*/, const wViewType & /*w*/) {
-    /// not implemented
-    return -1;
-  }
+  KOKKOS_INLINE_FUNCTION static int invoke(const MemberType &member, const AViewType &A, const tViewType &t,
+                                           const wViewType &w);
 };
 
 ///
@@ -67,6 +64,7 @@ struct QR {
 }  // namespace KokkosBatched
 
 #include "KokkosBatched_QR_Serial_Impl.hpp"
+#include "KokkosBatched_QR_Team_Impl.hpp"
 #include "KokkosBatched_QR_TeamVector_Impl.hpp"
 
 #endif

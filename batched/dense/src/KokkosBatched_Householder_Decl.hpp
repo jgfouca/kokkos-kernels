@@ -21,6 +21,17 @@ struct SerialHouseholder {
 };
 
 ///
+/// Team Householder
+///
+
+// level 1 operation
+template <typename ArgSide>
+struct TeamHouseholder {
+  template <typename MemberType, typename aViewType, typename tauViewType>
+  KOKKOS_INLINE_FUNCTION static int invoke(const MemberType &member, const aViewType &a, const tauViewType &tau);
+};
+
+///
 /// TeamVector Householder
 ///
 
@@ -34,6 +45,7 @@ struct TeamVectorHouseholder {
 }  // namespace KokkosBatched
 
 #include "KokkosBatched_Householder_Serial_Impl.hpp"
+#include "KokkosBatched_Householder_Team_Impl.hpp"
 #include "KokkosBatched_Householder_TeamVector_Impl.hpp"
 
 #endif

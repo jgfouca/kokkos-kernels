@@ -12,7 +12,14 @@ Defined in header: :code:`KokkosBatched_ApplyHouseholder_Decl.hpp`
       const wViewType &w);
     };
 
-    template <typename MemberType, typename ArgSide>
+    template <typename MemberType, typename ArgSide, typename ArgTrans = Trans::NoTranspose>
+    struct TeamApplyHouseholder {
+      template <typename uViewType, typename tauViewType, typename AViewType, typename wViewType>
+      KOKKOS_INLINE_FUNCTION static int invoke(const MemberType &member, const uViewType &u2, const tauViewType &tau,
+      const AViewType &A, const wViewType &w);
+    };
+
+    template <typename MemberType, typename ArgSide, typename ArgTrans = Trans::NoTranspose>
     struct TeamVectorApplyHouseholder {
       template <typename uViewType, typename tauViewType, typename AViewType, typename wViewType>
       KOKKOS_INLINE_FUNCTION static int invoke(const MemberType &member, const uViewType &u2, const tauViewType &tau,
@@ -29,7 +36,8 @@ Apply the Householder reflection associated with vector :math:`u2` and scaling c
    that the scaling factor :math:`tau` is computed as the inverse of the corresponding LAPACK scaling factor.
 
 1. Apply the Householder reflector :math:`u2` to :math:`A` in serial at the inner most parallel level.
-2. Apply the Householder reflector :math:`u2` to :math:`A` using parallelism exposed with the `member` handle.
+2. Apply the Householder reflector :math:`u2` to :math:`A` using the team-level parallelism (``TeamThreadRange``) exposed with the `member` handle.
+3. Apply the Householder reflector :math:`u2` to :math:`A` using the team- and vector-level parallelism exposed with the `member` handle.
 
 Parameters
 ==========
